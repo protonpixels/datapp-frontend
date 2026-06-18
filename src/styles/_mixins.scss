@@ -1,0 +1,42 @@
+@use 'variables' as *;
+
+// Map a column type to its signature color.
+$type-colors: (
+  'integer':  $type-integer,
+  'float':    $type-float,
+  'text':     $type-text,
+  'category': $type-category,
+);
+
+@function type-color($type) {
+  @return map-get($type-colors, $type);
+}
+
+@mixin focus-ring($color: $accent) {
+  outline: 2px solid rgba($color, 0.55);
+  outline-offset: 2px;
+}
+
+@mixin card {
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+}
+
+@mixin scroll {
+  scrollbar-width: thin;
+  &::-webkit-scrollbar { width: 9px; height: 9px; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba($text-faint, 0.5);
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

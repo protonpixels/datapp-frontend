@@ -1,0 +1,304 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  // Per-type colors exposed as custom properties for inline use in templates.
+  --type-integer: #{$type-integer};
+  --type-float: #{$type-float};
+  --type-text: #{$type-text};
+  --type-category: #{$type-category};
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-ui;
+  font-size: $fs-md;
+  color: $text;
+  background: $paper;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+// ── Shared form controls ──────────────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-1;
+
+  &__label {
+    font-size: $fs-xs;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: $text-soft;
+  }
+  &__hint {
+    font-size: $fs-xs;
+    color: $text-faint;
+  }
+  &__error {
+    font-size: $fs-xs;
+    color: $danger;
+    font-weight: 600;
+  }
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: $sp-2 $sp-3;
+  font-size: $fs-sm;
+  color: $text;
+  background: $panel;
+  border: 1px solid $line-strong;
+  border-radius: $radius-sm;
+  transition:
+    border-color 0.15s $ease,
+    box-shadow 0.15s $ease;
+
+  &::placeholder {
+    color: $text-faint;
+  }
+  &:focus {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba($accent, 0.16);
+    outline: none;
+  }
+  &:disabled {
+    background: $paper;
+    color: $text-faint;
+    cursor: not-allowed;
+  }
+  &.is-invalid {
+    border-color: $danger;
+  }
+}
+
+// Numeric & data-bearing inputs render in the monospace data face.
+.input--data {
+  font-family: $font-data;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.5;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  font-size: $fs-sm;
+  color: $text;
+  cursor: pointer;
+  user-select: none;
+  input {
+    width: 15px;
+    height: 15px;
+    accent-color: $accent;
+    cursor: pointer;
+  }
+}
+
+// ── Buttons ───────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-2;
+  padding: $sp-2 $sp-4;
+  font-size: $fs-sm;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  background: $panel;
+  color: $text;
+  transition:
+    background 0.14s $ease,
+    border-color 0.14s $ease,
+    transform 0.06s $ease,
+    opacity 0.14s $ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $accent;
+    border-color: $accent;
+    color: #042b27;
+    &:hover:not(:disabled) {
+      background: $accent-dark;
+      border-color: $accent-dark;
+    }
+  }
+  &--ghost {
+    background: transparent;
+    border-color: $line-strong;
+    color: $text;
+    &:hover:not(:disabled) {
+      background: rgba($ink, 0.04);
+    }
+  }
+  &--ghost-light {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: $text-on-ink;
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+  &--danger {
+    background: $danger;
+    border-color: $danger;
+    color: #fff;
+    &:hover:not(:disabled) {
+      filter: brightness(0.94);
+    }
+  }
+  &--danger-soft {
+    background: $danger-soft;
+    border-color: transparent;
+    color: $danger;
+    &:hover:not(:disabled) {
+      background: color.adjust($danger-soft, $lightness: -4%);
+    }
+  }
+  &--sm {
+    padding: $sp-1 $sp-2;
+    font-size: $fs-xs;
+  }
+  &--icon {
+    padding: $sp-2;
+    aspect-ratio: 1;
+  }
+  &--block {
+    width: 100%;
+  }
+}
+
+// ── Type badge (signature element) ────────────────────────
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-family: $font-data;
+  font-size: $fs-xs;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 99px;
+  color: #fff;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  &--integer {
+    background: $type-integer;
+  }
+  &--float {
+    background: $type-float;
+  }
+  &--text {
+    background: $type-text;
+  }
+  &--category {
+    background: $type-category;
+  }
+}
+
+// ── Misc ──────────────────────────────────────────────────
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-2;
+  text-align: center;
+  color: $text-soft;
+  padding: $sp-6;
+  &__title {
+    font-weight: 650;
+    color: $text;
+  }
+  &__hint {
+    font-size: $fs-sm;
+    max-width: 34ch;
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: $font-data;
+  font-size: $fs-xs;
+  color: $text-soft;
+  background: $paper;
+  border: 1px solid $line;
+  border-radius: $radius-sm;
+  padding: 1px 7px;
+}

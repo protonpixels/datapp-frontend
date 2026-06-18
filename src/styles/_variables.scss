@@ -1,0 +1,60 @@
+// ── Palette ───────────────────────────────────────────────
+// A calm "instrument" palette: charcoal chrome, paper work surface.
+$ink:          #1c242e; // app chrome / sidebars
+$ink-2:        #283340; // raised chrome surfaces
+$ink-3:        #36434f; // borders within chrome
+$paper:        #f3f4f1; // main work surface
+$panel:        #ffffff; // cards, table, panels
+$line:         #e2e4e0; // hairlines on paper
+$line-strong:  #cdd0cb;
+
+$text:         #1c242e; // primary text on paper
+$text-soft:    #5b6670; // secondary text on paper
+$text-faint:   #97a0a8;
+$text-on-ink:  #e8ecef; // text on charcoal chrome
+$text-on-ink-soft: #9aa6b0;
+
+$accent:       #12b5a5; // single signal accent (primary actions)
+$accent-dark:  #0e9486;
+$accent-soft:  #d4f3ef;
+
+$danger:       #d8523f;
+$danger-soft:  #fbe5e1;
+
+// ── Per-type color coding (the signature) ─────────────────
+// Each column type carries one consistent color across the
+// manager, the table header, the type badge, and the entry form.
+$type-integer:  #3b7dd8; // blue
+$type-float:    #8b5cf6; // violet
+$type-text:     #e0913a; // amber
+$type-category: #2fa468; // green
+
+// ── Type scale & fonts ────────────────────────────────────
+$font-ui:   'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+// Monospace is used for ALL data values & numeric input — the typographic signature.
+$font-data: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+$fs-xs:  0.72rem;
+$fs-sm:  0.82rem;
+$fs-md:  0.9rem;
+$fs-lg:  1.05rem;
+$fs-xl:  1.35rem;
+$fs-2xl: 1.9rem;
+
+// ── Spacing / radius / shadow ─────────────────────────────
+$sp-1: 4px;
+$sp-2: 8px;
+$sp-3: 12px;
+$sp-4: 16px;
+$sp-5: 24px;
+$sp-6: 32px;
+
+$radius:    8px;
+$radius-sm: 5px;
+$radius-lg: 14px;
+
+$shadow-sm: 0 1px 2px rgba(28, 36, 46, 0.08);
+$shadow:    0 6px 24px rgba(28, 36, 46, 0.12);
+$shadow-lg: 0 18px 48px rgba(28, 36, 46, 0.22);
+
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
